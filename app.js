@@ -1,138 +1,127 @@
-const wor** = [
-
+const words = [
 {
-word:"achievement",
-partO**peech:"noun",
-level:"B1",
-ukIpa:"**ˈtʃiːvmənt/",
-usIpa:"/əˈtʃiːvmənt**,
-example:"Passing the exam was a**reat achievement.",
-definition:"S**ething that has been accomplished**uccessfully.",
-meaning:"thành tựu**},
-
-{
-word:"assignment",
-partOfSp**ch:"noun",
-level:"B1",
-ukIpa:"/əˈ**ɪnmənt/",
-usIpa:"/əˈsaɪnmənt/",
-e**mple:"The teacher gave us a writi** assignment.",
-definition:"A piec**of work given to students.",
-mean**g:"bài tập được giao"
+  word: "achievement",
+  partOfSpeech: "noun",
+  level: "B1",
+  ukIpa: "/əˈtʃiːvmənt/",
+  usIpa: "/əˈtʃiːvmənt/",
+  example: "Passing the exam was a great achievement.",
+  definition: "Something that has been accomplished successfully.",
+  meaning: "thành tựu"
 },
-
 {
-word:**ertificate",
-partOfSpeech:"noun",**evel:"B1",
-ukIpa:"/səˈtɪfɪkət/",
-**Ipa:"/sərˈtɪfɪkət/",
-example:"She**eceived a certificate after compl**ing the course.",
-definition:"An **ficial document that proves somet**ng.",
-meaning:"chứng chỉ"
+  word: "assignment",
+  partOfSpeech: "noun",
+  level: "B1",
+  ukIpa: "/əˈsaɪnmənt/",
+  usIpa: "/əˈsaɪnmənt/",
+  example: "The teacher gave us a writing assignment.",
+  definition: "A piece of work given to students.",
+  meaning: "bài tập được giao"
 },
-
 {
-w**d:"degree",
-partOfSpeech:"noun",
-**vel:"B1",
-ukIpa:"/dɪˈɡriː/",
-usIp**"/dɪˈɡriː/",
-example:"He earned a**egree in engineering.",
-definitio**"A qualification awarded by a uni**rsity.",
-meaning:"bằng đại học"
-}**
+  word: "certificate",
+  partOfSpeech: "noun",
+  level: "B1",
+  ukIpa: "/səˈtɪfɪkət/",
+  usIpa: "/sərˈtɪfɪkət/",
+  example: "She received a certificate after completing the course.",
+  definition: "An official document that proves something.",
+  meaning: "chứng chỉ"
+},
 {
-word:"scholarship",
-partOfSpee**:"noun",
-level:"B1",
-ukIpa:"/ˈskɒ**ʃɪp/",
-usIpa:"/ˈskɑːlərʃɪp/",
-exa**le:"She won a scholarship to stud**abroad.",
-definition:"Money award** to support a student's education**,
-meaning:"học bổng"
+  word: "degree",
+  partOfSpeech: "noun",
+  level: "B1",
+  ukIpa: "/dɪˈɡriː/",
+  usIpa: "/dɪˈɡriː/",
+  example: "He earned a degree in engineering.",
+  definition: "A qualification awarded by a university.",
+  meaning: "bằng đại học"
+},
+{
+  word: "scholarship",
+  partOfSpeech: "noun",
+  level: "B1",
+  ukIpa: "/ˈskɒləʃɪp/",
+  usIpa: "/ˈskɑːlərʃɪp/",
+  example: "She won a scholarship to study abroad.",
+  definition: "Money awarded to support a student's education.",
+  meaning: "học bổng"
 }
-
 ];
 
-let c**rent = 0;
+let current = 0;
 
-function renderWord(){**const word = words[current];
+function renderWord() {
 
-document.getElementById("word").innerText =
-word.word.toUpperCase();
+  const word = words[current];
 
-document.getElementById("partOfSpeech").innerText =
-word.partOfSpeech;
+  document.getElementById("word").innerText =
+    word.word.toUpperCase();
 
-document.getElementById("level").innerText =
-word.level;
+  document.getElementById("partOfSpeech").innerText =
+    word.partOfSpeech;
 
-document.getElementById("ukIpa").innerText =
-word.ukIpa;
+  document.getElementById("level").innerText =
+    word.level;
 
-document.getElementById("usIpa").innerText =
-word.usIpa;
+  document.getElementById("ukIpa").innerText =
+    word.ukIpa;
 
-document.getElementById("example").innerText =
-word.example;
+  document.getElementById("usIpa").innerText =
+    word.usIpa;
 
-document.getElementById("definition").innerText =
-word.definition;
+  document.getElementById("example").innerText =
+    word.example;
 
-document.getElementById("meaning").innerText =
-word.meaning;
+  document.getElementById("definition").innerText =
+    word.definition;
 
-const progress =
-((current + 1) / words.length) * 100;
+  document.getElementById("meaning").innerText =
+    word.meaning;
 
-document.querySelector(".progress-bar")
-.style.width = progress + "%";
+  const progress =
+    ((current + 1) / words.length) * 100;
+
+  document.querySelector(".progress-bar").style.width =
+    progress + "%";
 }
 
-function nextWord(){
+function nextWord() {
+  current++;
 
-current++;
+  if (current >= words.length) {
+    current = 0;
+  }
 
-if(current >= words.length){
-current = 0;
+  renderWord();
 }
 
-renderWord();
+function prevWord() {
+  current--;
+
+  if (current < 0) {
+    current = words.length - 1;
+  }
+
+  renderWord();
 }
 
-function prevWord(){
+function speakUK() {
+  const speech =
+    new SpeechSynthesisUtterance(words[current].word);
 
-current--;
-
-if(current < 0){
-current = words.length - 1;
+  speech.lang = "en-GB";
+  speechSynthesis.speak(speech);
 }
 
-renderWord();
-}
+function speakUS() {
+  const speech =
+    new SpeechSynthesisUtterance(words[current].word);
 
-function speakUK(){
-
-const speech =
-new SpeechSynthesisUtterance(
-words[current].word
-);
-
-speech.lang = "en-GB";
-
-speechSynthesis.speak(speech);
-}
-
-function speakUS(){
-
-const speech =
-new SpeechSynthesisUtterance(
-words[current].word
-);
-
-speech.lang = "en-US";
-
-speechSynthesis.speak(speech);
+  speech.lang = "en-US";
+  speechSynthesis.speak(speech);
 }
 
 renderWord();
