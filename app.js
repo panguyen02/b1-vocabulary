@@ -1,60 +1,71 @@
-const words = [
+const wor** = [
 
 {
 word:"achievement",
-ukIpa:"/əˈtʃiːvmənt/",
-usIpa:"/əˈtʃiːvmənt/",
-example:"Passing the exam was a great achievement.",
-definition:"Something that has been accomplished successfully.",
-meaning:"thành tựu"
-},
+partO**peech:"noun",
+level:"B1",
+ukIpa:"**ˈtʃiːvmənt/",
+usIpa:"/əˈtʃiːvmənt**,
+example:"Passing the exam was a**reat achievement.",
+definition:"S**ething that has been accomplished**uccessfully.",
+meaning:"thành tựu**},
 
 {
 word:"assignment",
-ukIpa:"/əˈsaɪnmənt/",
+partOfSp**ch:"noun",
+level:"B1",
+ukIpa:"/əˈ**ɪnmənt/",
 usIpa:"/əˈsaɪnmənt/",
-example:"The teacher gave us a writing assignment.",
-definition:"A piece of work given to students.",
-meaning:"bài tập được giao"
+e**mple:"The teacher gave us a writi** assignment.",
+definition:"A piec**of work given to students.",
+mean**g:"bài tập được giao"
 },
 
 {
-word:"certificate",
+word:**ertificate",
+partOfSpeech:"noun",**evel:"B1",
 ukIpa:"/səˈtɪfɪkət/",
-usIpa:"/sərˈtɪfɪkət/",
-example:"She received a certificate after completing the course.",
-definition:"An official document that proves something.",
+**Ipa:"/sərˈtɪfɪkət/",
+example:"She**eceived a certificate after compl**ing the course.",
+definition:"An **ficial document that proves somet**ng.",
 meaning:"chứng chỉ"
 },
 
 {
-word:"degree",
+w**d:"degree",
+partOfSpeech:"noun",
+**vel:"B1",
 ukIpa:"/dɪˈɡriː/",
-usIpa:"/dɪˈɡriː/",
-example:"He earned a degree in engineering.",
-definition:"A qualification awarded by a university.",
+usIp**"/dɪˈɡriː/",
+example:"He earned a**egree in engineering.",
+definitio**"A qualification awarded by a uni**rsity.",
 meaning:"bằng đại học"
-},
-
+}**
 {
 word:"scholarship",
-ukIpa:"/ˈskɒləʃɪp/",
+partOfSpee**:"noun",
+level:"B1",
+ukIpa:"/ˈskɒ**ʃɪp/",
 usIpa:"/ˈskɑːlərʃɪp/",
-example:"She won a scholarship to study abroad.",
-definition:"Money awarded to support a student's education.",
+exa**le:"She won a scholarship to stud**abroad.",
+definition:"Money award** to support a student's education**,
 meaning:"học bổng"
 }
 
 ];
 
-let current = 0;
+let c**rent = 0;
 
-function renderWord(){
-
-const word = words[current];
+function renderWord(){**const word = words[current];
 
 document.getElementById("word").innerText =
 word.word.toUpperCase();
+
+document.getElementById("partOfSpeech").innerText =
+word.partOfSpeech;
+
+document.getElementById("level").innerText =
+word.level;
 
 document.getElementById("ukIpa").innerText =
 word.ukIpa;
@@ -71,6 +82,11 @@ word.definition;
 document.getElementById("meaning").innerText =
 word.meaning;
 
+const progress =
+((current + 1) / words.length) * 100;
+
+document.querySelector(".progress-bar")
+.style.width = progress + "%";
 }
 
 function nextWord(){
@@ -82,7 +98,6 @@ current = 0;
 }
 
 renderWord();
-
 }
 
 function prevWord(){
@@ -94,37 +109,30 @@ current = words.length - 1;
 }
 
 renderWord();
-
 }
 
 function speakUK(){
 
-const speech = new SpeechSynthesisUtterance(
+const speech =
+new SpeechSynthesisUtterance(
 words[current].word
 );
 
 speech.lang = "en-GB";
 
 speechSynthesis.speak(speech);
-
 }
 
 function speakUS(){
 
-const speech = new SpeechSynthesisUtterance(
+const speech =
+new SpeechSynthesisUtterance(
 words[current].word
 );
 
 speech.lang = "en-US";
 
 speechSynthesis.speak(speech);
-
 }
 
 renderWord();
-
-const progress =
-((current + 1) / words.length) * 100;
-
-document.querySelector(".progress-bar")
-.style.width = progress + "%";
