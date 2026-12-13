@@ -1,9 +1,98 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>B1 Vocabulary Hub</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:40px;
+    text-align:center;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.word{
+    color:#2563eb;
+    font-size:36px;
+    font-weight:bold;
+}
+
+.ipa{
+    color:#666;
+    margin:10px 0;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+</style>
 </head>
+
 <body>
-<h1>Hello</h1>
+
+<div class="container">
+    <h1>📚 B1 Vocabulary Hub</h1>
+
+    <div class="card">
+        <div class="word" id="word">ACHIEVEMENT</div>
+
+        <div class="ipa">
+            /əˈtʃiːvmənt/
+        </div>
+
+        <button onclick="speakWord()">
+            🔊 Listen
+        </button>
+
+        <h3>Example</h3>
+        <p>
+            Passing the exam was a great achievement.
+        </p>
+
+        <h3>Definition</h3>
+        <p>
+            Something that has been accomplished successfully.
+        </p>
+
+        <h3>Vietnamese Meaning</h3>
+        <p>
+            Thành tựu
+        </p>
+    </div>
+</div>
+
+<script>
+function speakWord(){
+    let speech = new SpeechSynthesisUtterance("achievement");
+    speech.lang = "en-US";
+    speechSynthesis.speak(speech);
+}
+</script>
+
 </body>
 </html>
