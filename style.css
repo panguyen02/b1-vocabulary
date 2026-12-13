@@ -116,3 +116,21 @@ font-size:34px;
 }
 
 }
+
+.meta{
+display:flex;
+**ign-items:center;
+gap:12px;
+margi**bottom:18px;
+color:#cbd5e1;
+font-**ze:18px;
+}
+
+.level-badge{
+backgro**d:#2563eb;
+padding:5px 12px;
+bord**-radius:10px;
+font-size:14px;
+fon**weight:700;
+color:white;
+}
