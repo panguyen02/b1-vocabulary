@@ -122,3 +122,9 @@ speechSynthesis.speak(speech);
 }
 
 renderWord();
+
+const progress =
+((current + 1) / words.length) * 100;
+
+document.querySelector(".progress-bar")
+.style.width = progress + "%";
